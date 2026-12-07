@@ -39,14 +39,19 @@ export function standaloneConfig(
 ) {
   applyEnvFiles(() => loadEnv(mode, root, ''));
   const tools = standaloneVoiceTools();
+  const publicDeployment = process.env.GEV_PUBLIC_DEPLOYMENT === '1';
   return createBrowserViteConfig({
     plugins: [
       ...localProviderPlugins({
         realtime: { tools },
         gemini: { tools },
         nominatimStorageDir,
+        // Public visitors must not be able to trigger expensive background
+        // provider warm-ups merely by requesting the layer-count endpoint.
+        layerCountWarmup: !publicDeployment,
       }),
-      localMcpPlugin(),
+      // MCP is a local operator interface, not part of the public map.
+      ...(publicDeployment ? [] : [localMcpPlugin()]),
       googleTokenUnavailablePlugin(),
       conformanceReferencesPlugin(),
       apiNotFoundPlugin(),
