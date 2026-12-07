@@ -1,7 +1,7 @@
 # Public deployment image: serve the built app, not Vite's development server.
 # Provider API middleware is installed by Vite's preview server; development
 # middleware, source transforms and HMR are not exposed to public visitors.
-FROM node:24.22.2-slim
+FROM node:24.22.2-slim@sha256:c86ecead9e55a5210ac1727de38a4ca840bf03dcaf34dc9749addbf383b1920c
 
 WORKDIR /app
 
