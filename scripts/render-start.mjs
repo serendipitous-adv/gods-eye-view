@@ -6,9 +6,11 @@
  * standalone provider API plugins remain available, without exposing the
  * Vite development server, source transforms, filesystem browser or HMR.
  */
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { preview } from 'vite';
 
-function portFromEnvironment(value) {
+export function portFromEnvironment(value) {
   const raw = String(value ?? '').trim();
   if (!raw) return 10000;
   if (!/^\d+$/.test(raw)) throw new Error('PORT must be an integer from 1 to 65535.');
@@ -47,7 +49,8 @@ export async function startPublicServer({
   return server;
 }
 
-if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
+const invokedUrl = process.argv[1] ? pathToFileURL(resolve(process.argv[1])).href : '';
+if (import.meta.url === invokedUrl) {
   startPublicServer().catch((error) => {
     console.error(`[Render] Startup refused: ${error.message}`);
     process.exitCode = 1;
