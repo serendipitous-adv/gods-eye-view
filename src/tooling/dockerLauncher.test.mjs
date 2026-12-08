@@ -68,7 +68,7 @@ test('an unwritable checkout is named at start instead of failing quietly', () =
 
 test('the Docker install path keeps its loopback-only, launcher-owned contract', () => {
   const dockerfile = readFileSync(new URL('../../Dockerfile', import.meta.url), 'utf8');
-  assert.match(dockerfile, /^CMD \["node", "scripts\/docker-start\.mjs"\]$/m, 'the launcher is the container entry point');
+  assert.match(dockerfile, /^CMD \["node", "scripts\/render-start\.mjs"\]$/m, 'the public deployment launcher is the container entry point');
 
   const compose = readFileSync(new URL('../../compose.yaml', import.meta.url), 'utf8');
   assert.match(compose, /^\s+- "127\.0\.0\.1:4173:4173"$/m, 'the port is published on the host loopback only');
