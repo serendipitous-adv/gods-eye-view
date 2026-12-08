@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: ua-gods-eye-view
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /
+    envVars:
+      - key: GEV_PUBLIC_DEPLOYMENT
+        value: "1"
+      - key: GEV_ALLOWED_HOSTS
+        value: ua-gods-eye-view.onrender.com
+      - key: GEV_EMBED_FRAME_ANCESTORS
+        value: https://serendipitous-adv.github.io
